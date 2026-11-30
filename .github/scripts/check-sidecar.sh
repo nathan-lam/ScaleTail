@@ -7,7 +7,7 @@ set -euo pipefail
 
 status=0
 for dir in services/*/ templates/service-template/; do
-  vars=$(grep -ohE '\$\{[A-Za-z0-9_]+:\?' "${dir}compose.yaml" "${dir}.env" | sed -E 's/^\$\{//; s/:\?$/=dummy/' | sort -u || true)
+  vars=$(grep -ohE '\$\{[A-Za-z0-9_]+:\?' "${dir}compose.yaml" "${dir}.env.example" | sed -E 's/^\$\{//; s/:\?$/=dummy/' | sort -u || true)
   if [ "$dir" = templates/service-template/ ]; then
     vars+=" SERVICE=dummy IMAGE_URL=dummy"
   fi

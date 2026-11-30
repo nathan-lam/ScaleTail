@@ -7,9 +7,9 @@
   "url": "https://github.com/tailscale-dev/ScaleTail",
   "templates": [
     {
-      "id": "actual-budget",
-      "name": "Actual Budget",
-      "description": "Personal finance app for budgeting.",
+      "id": "netdata",
+      "name": "NetData",
+      "description": "(Depreciated) Hardware tracking. Using Beszel instead to track container metrics.",
       "version": "1.0.0",
       "author": "ScaleTail",
       "compose_url": "https://raw.githubusercontent.com/tailscale-dev/ScaleTail/main/services/actual-budget/compose.yaml",

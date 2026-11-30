@@ -254,6 +254,7 @@ Every stack starts from the same [standard setup](documentation/standard-setup.m
 | **Logchef**            | Log analytics interface for logs that already live in ClickHouse or VictoriaLogs.     | [Details](services/logchef)           |
 | **NetData**            | (Depreciated) Hardware tracking. Using Beszel instead to track container metrics.     | [Details](services/netdata)           |
 | **Portracker**         | Port tracker that discovers the services on your systems and maps the ports they use. | [Details](services/portracker)        |
+| **SiteWatcher**        | Monitor for website uptime, response times, and expiring certificates and domains.    | [Details](services/sitewatcher)       |
 | **Speedtest Tracker**  | Tool that runs scheduled internet speed tests and charts the results over time.       | [Details](services/speedtest-tracker) |
 | **Umami**              | Web analytics that uses no cookies and collects no personal data.                     | [Details](services/umami)             |
 | **Uptime Kuma**        | Monitor for websites and services that alerts you when they go down.                  | [Details](services/uptime-kuma)       |

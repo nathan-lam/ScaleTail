@@ -19,7 +19,7 @@ for dir in services/*/; do
     echo "::error file=README.md::services/${name} has no row in README.md"
     status=1
   fi
-  for file in compose.yaml .env README.md; do
+  for file in compose.yaml .env.example README.md; do
     if [ ! -f "${dir}${file}" ]; then
       echo "::error file=${dir}${file}::services/${name} has no ${file}"
       status=1

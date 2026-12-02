@@ -95,18 +95,23 @@ If you use [Arcane](services/arcane/README.md#scaletail-templates), you can also
 | -------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------ |
 | **AdGuard Home**                 | DNS server that blocks ads and trackers on every device that uses it.                   | [Details](services/adguard-home)                 |
 | **AdGuardHome sync**             | Tool that copies the configuration of one AdGuard Home instance to replicas.            | [Details](services/adguardhome-sync)             |
+| **AdGuard Home**                 | DNS server that blocks ads and trackers on every device that uses it.                   | [Details](services/adguard-home)                 |
+| **AdGuardHome sync**             | Tool that copies the configuration of one AdGuard Home instance to replicas.            | [Details](services/adguardhome-sync)             |
 | **Caddy**                        | Web server and reverse proxy with automatic HTTPS.                                      | [Details](services/caddy)                        |
 | **DDNS Updater**                 | Updater that keeps DNS records pointed at your current public IP address.               | [Details](services/ddns-updater)                 |
 | **EdgeWatch**                    | Scanner that watches your internet-facing ports and alerts you when they change.        | [Details](services/edgewatch)                    |
 | **FlareSolverr**                 | Proxy that solves Cloudflare and DDoS-GUARD challenges.                                 | [Details](services/flaresolverr)                 |
 | **Nessus**                       | Vulnerability scanner from Tenable, with the limited free Nessus Essentials license.    | [Details](services/nessus)                       |
 | **NetBox**                       | Network documentation tool for IP addresses, racks, devices, connections, and circuits. | [Details](services/netbox)                       |
-| **Pi-hole**                      | DNS sinkhole that blocks ads and trackers for every device that uses it.                | [Details](services/pi-hole)                      |
+| **Pi-hole**                      | DNS sinkhole that blocks ads and trackers for every device that uses it.                | [Details](services/pi-hole)                       |
 | **Playit**                       | Game server tunneling using playit.gg                                                   | [Details](services/playit)                       |
 | **Pocket ID**                    | OpenID Connect provider that signs users in to your services with passkeys.             | [Details](services/pocket-id)                    |
 | **RustDesk Server**              | Your own ID and relay server for RustDesk clients, so they skip the public servers.     | [Details](services/rustdesk-server)              |
 | **Tailscale App Connector**      | App connector that sends tailnet traffic for chosen domains through this host.          | [Details](services/tailscale-app-connector)      |
+| **Tailscale App Connector**      | App connector that sends tailnet traffic for chosen domains through this host.          | [Details](services/tailscale-app-connector)      |
 | **Tailscale Exit Node**          | Exit node that routes the internet traffic of other tailnet devices through this host.  | [Details](services/tailscale-exit-node)          |
+| **Tailscale Subnet Router**      | Subnet router that gives your tailnet access to a local network.                        | [Details](services/tailscale-subnet-router)      |
+| **Technitium DNS Server**        | Authoritative and recursive DNS server with ad blocking and your own zones.             | [Details](services/technitium-dns-server)        |
 | **Tailscale Subnet Router**      | Subnet router that gives your tailnet access to a local network.                        | [Details](services/tailscale-subnet-router)      |
 | **Technitium DNS Server**        | Authoritative and recursive DNS server with ad blocking and your own zones.             | [Details](services/technitium-dns-server)        |
 | **Traefik**                      | Reverse proxy and load balancer that routes requests to Docker containers by label.     | [Details](services/traefik)                      |
@@ -127,6 +132,7 @@ If you use [Arcane](services/arcane/README.md#scaletail-templates), you can also
 | **Fusion**         | Lightweight feed reader for RSS, Atom, and JSON feeds, with a Fever API.                             | [Details](services/fusion)         |
 | **HolyArrs**       | Manager for shows, movies, and music, from requests and downloads to your library, in one app.       | [Details](services/holyarrs)       |
 | **Hytale Server**  | Hytale game server in a community image, for players on your tailnet.                                | [Details](services/hytale-server)  |
+| **Hytale Server**  | Hytale game server in a community image, for players on your tailnet.                                | [Details](services/hytale-server)  |
 | **ImageMaid**      | Cleaner that removes unused poster and background images from the Plex metadata folder.              | [Details](services/imagemaid)      |
 | **Immich**         | Photo and video library that backs up mobile media, with search and sharing.                         | [Details](services/immich)         |
 | **Invidious**      | Alternative YouTube frontend to proxy videos                                                         | [Details](services/invidious)      |
@@ -135,7 +141,9 @@ If you use [Arcane](services/arcane/README.md#scaletail-templates), you can also
 | **Kometa**         | Tool that builds collections, overlays, and playlists in Plex from a YAML file, on a schedule.       | [Details](services/kometa)         |
 | **MeTube**         | Web UI for yt-dlp that downloads videos and audio from YouTube and other sites.                      | [Details](services/metube)         |
 | **Minecraft Server** | Minecraft Java Edition server that players reach over your tailnet.                                  | [Details](services/minecraft-server) |
+| **Minecraft Server** | Minecraft Java Edition server that players reach over your tailnet.                                  | [Details](services/minecraft-server) |
 | **Miniflux**       | Minimalist feed reader for RSS, Atom, and JSON feeds, with a PostgreSQL database.                    | [Details](services/miniflux)       |
+| **MusicBrainz Picard** | MusicBrainz tag editor that writes tags and cover art, used in your browser.                         | [Details](services/musicbrainz-picard) |
 | **MusicBrainz Picard** | MusicBrainz tag editor that writes tags and cover art, used in your browser.                         | [Details](services/musicbrainz-picard) |
 | **Navidrome**      | Music server that streams your collection to its web player and Subsonic-compatible apps.            | [Details](services/navidrome)      |
 | **Plex**           | Media server that streams your movies, series, and music to Plex apps; needs a Plex account.         | [Details](services/plex)           |
@@ -164,7 +172,7 @@ If you use [Arcane](services/arcane/README.md#scaletail-templates), you can also
 | **Anchor**        | Note-taking app that works offline and syncs notes when you are back online.                   | [Details](services/anchor)        |
 | **BentoPDF**      | PDF toolkit that works in your browser, without uploading files.                               | [Details](services/bentopdf)      |
 | **ClipCascade**   | Server that syncs your clipboard across devices, with end-to-end encryption.                   | [Details](services/clipcascade)   |
-| **copyparty**     | File server with resumable uploads, browser access, and WebDAV.                                | [Details](services/copyparty)     |
+| **Copyparty**     | File server with resumable uploads, browser access, and WebDAV.                                | [Details](services/copyparty)     |
 | **Docmost**       | Team wiki with real-time collaborative editing.                                                | [Details](services/docmost)       |
 | **Donetick**      | Task and chore manager for households and small groups.                                        | [Details](services/donetick)      |
 | **DumbDo**        | To-do list app that keeps its lists in one file, with no database.                             | [Details](services/dumbdo)        |
@@ -252,8 +260,9 @@ If you use [Arcane](services/arcane/README.md#scaletail-templates), you can also
 | **Beszel Agent**       | Agent that sends system and Docker stats to a Beszel hub.                             | [Details](services/beszel-agent)      |
 | **Beszel Hub**         | Server monitor with history, Docker stats, and alerts.                                | [Details](services/beszel-hub)        |
 | **changedetection.io** | Monitor that watches web pages and notifies you when their content changes.           | [Details](services/changedetection-io) |
-| **Gatus**              | Status page and scheduled health checks for websites and services.                    | [Details](services/gatus)             |
+| **Gatus**              | Status page and scheduled health checks for websites and services.                   | [Details](services/gatus)             |
 | **Grafana**            | Dashboards and alerts for metrics, logs, and traces from many data sources.           | [Details](services/grafana)           |
+| **Homelable**          | Canvas that maps your homelab, with network scans and live status checks of devices.  | [Details](services/homelable)         |
 | **Homelable**          | Canvas that maps your homelab, with network scans and live status checks of devices.  | [Details](services/homelable)         |
 | **Logchef**            | Log analytics interface for logs that already live in ClickHouse or VictoriaLogs.     | [Details](services/logchef)           |
 | **NetData**            | (Depreciated) Hardware tracking. Using Beszel instead to track container metrics.     | [Details](services/netdata)           |
@@ -288,14 +297,13 @@ If you use [Arcane](services/arcane/README.md#scaletail-templates), you can also
 
 ### Food and wellness
 
-| Service             | Description                                                                         | Link                              |
-| ------------------- | ----------------------------------------------------------------------------------- | --------------------------------- |
-| **Clean Slate**     | Calorie tracker for food, recipes, and exercise.                                    | [Details](services/cleanslate)    |
-| **KitchenOwl**      | Grocery list and recipe manager for households, with meal planning and expenses.    | [Details](services/kitchenowl)    |
-| **Mealie**          | Recipe manager and meal planner with shopping lists and imports from web addresses. | [Details](services/mealie)        |
-| **openGym**         | Gym and body-weight tracker for routines and workouts.                              | [Details](services/opengym)       |
-| **SparkyFitness**   | Self hosted fitness tracker based on myfitnesspal                                   | [Details](services/sparkyfitness) |
-| **Tandoor Recipes** | Recipe manager and meal planner with shopping lists.                                | [Details](services/tandoor)       |
+| Service             | Description                                                                         | Link                           |
+| ------------------- | ----------------------------------------------------------------------------------- | ------------------------------ |
+| **Clean Slate**     | Calorie tracker for food, recipes, and exercise.                                    | [Details](services/clean-slate) |
+| **KitchenOwl**      | Grocery list and recipe manager for households, with meal planning and expenses.    | [Details](services/kitchenowl) |
+| **Mealie**          | Recipe manager and meal planner with shopping lists and imports from web addresses. | [Details](services/mealie)     |
+| **openGym**         | Gym and body-weight tracker for routines and workouts.                              | [Details](services/opengym)    |
+| **Tandoor Recipes** | Recipe manager and meal planner with shopping lists.                                | [Details](services/tandoor-recipes) |
 
 ## Update a stack
 

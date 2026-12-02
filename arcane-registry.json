@@ -5,21 +5,5 @@
   "version": "1.0.0",
   "author": "ScaleTail",
   "url": "https://github.com/tailscale-dev/ScaleTail",
-  "templates": [
-    {
-      "id": "netdata",
-      "name": "NetData",
-      "description": "(Depreciated) Hardware tracking. Using Beszel instead to track container metrics.",
-      "version": "1.0.0",
-      "author": "ScaleTail",
-      "compose_url": "https://raw.githubusercontent.com/tailscale-dev/ScaleTail/main/services/netdata/compose.yaml",
-      "env_url": "https://raw.githubusercontent.com/tailscale-dev/ScaleTail/main/services/netdata/.env",
-      "documentation_url": "https://github.com/tailscale-dev/ScaleTail/tree/main/services/netdata",
-      "content_hash": "d3b8d5b4a252cc609a5f471aeabf0ee88154e4f6e90a8cbf321ba769a80b5d1c",
-      "tags": [
-        "tailscale",
-        "monitoring"
-      ]
-    }
-  ]
+  "templates": []
 }

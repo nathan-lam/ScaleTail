@@ -162,6 +162,7 @@ If you use [Arcane](services/arcane/README.md#scaletail-templates), you can also
 | **Swing Music**    | Music player and streaming server for your local audio files.                                        | [Details](services/swing-music)    |
 | **Tautulli**       | Monitoring tool for Plex Media Server, with viewing history, statistics, and notifications.          | [Details](services/tautulli)       |
 | **Typetype**       | (WIP) Alternative YouTube frontend to proxy videos                                                   | [Details](services/typetype)       |
+| **zurg**           | Closed-source WebDAV server that shows a Real-Debrid library as a folder for Plex and Jellyfin.      | [Details](services/zurg)           |
 
 ### Productivity and collaboration
 

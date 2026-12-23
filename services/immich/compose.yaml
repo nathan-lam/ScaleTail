@@ -65,6 +65,7 @@ services:
       # Do not edit the next line. If you want to change the media storage location on your system, edit the value of UPLOAD_LOCATION in the .env file
       - ./${SERVICE}-data/upload:/data
       - ${IMMICH_PATH}:/Pictures_irl
+      - ./${SERVICE}-data/cache:/cache # Temporary files of the server, as in the upstream Compose file
       - /etc/localtime:/etc/localtime:ro
     env_file:
       - .env

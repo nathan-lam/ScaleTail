@@ -8,6 +8,12 @@ do not have to fix the rest of a stack that you touch.
 
 ## Add a service
 
+From December 22, 2026, a new service needs at least 250 stars on the forge
+that hosts its source code, such as GitHub, Codeberg, or GitLab. For
+closed-source software, the maintainers decide. Services that were already in
+the repository on that date, and pull requests opened before it, do not need
+to meet this minimum.
+
 1. Copy the service template from the repository root. Replace `my-service` with your service name:
 
    ```sh
@@ -37,6 +43,18 @@ do not have to fix the rest of a stack that you touch.
    `# Required: signs the sessions. Generate it with: openssl rand -hex 32`.
    Keep `TS_AUTHKEY` and optional secrets without `:?`.
 
+   When the application needs its own address, use the variable `TAILNET_NAME`
+   for the part between the service name and `.ts.net`, such as `tail1234`.
+   Leave it empty in `.env`, with a `# Required:` comment, and build the address
+   in `compose.yaml`:
+
+   ```yaml
+   - APP_URL=https://${SERVICE}.${TAILNET_NAME:?Set TAILNET_NAME in .env}.ts.net
+   ```
+
+   Do not use a placeholder such as `<YOUR-TAILNET>`. The stack starts with it,
+   and the application then fails without a clear error.
+
 3. Adapt `compose.yaml`.
 
    - Keep the Compose service keys `tailscale` and `application`.
@@ -61,7 +79,8 @@ do not have to fix the rest of a stack that you touch.
      list the `env_file` under "Deviations from the standard setup".
    - Write the image tag explicitly and use the tag upstream recommends. Pin
      databases, caches, and search engines to a major or major.minor tag. When
-     you pin an exact version, say why in a comment.
+     you pin an exact version, say why in a comment. Keep the Tailscale sidecar
+     on `tailscale/tailscale:stable`, as the template does.
    - Keep application data under `./${SERVICE}-data/`, so that `.gitignore`
      covers it. A file that the repository must track inside such a folder
      needs its own exception in `.gitignore`, as for Dashy and Dozzle.
@@ -154,8 +173,11 @@ do not have to fix the rest of a stack that you touch.
 
 7. Add the service to the correct category in the root `README.md`.
 
-   Insert the row in alphabetical order of the bold name, ignoring case. A
-   space sorts before a letter, so "Open WebUI" comes before "OpenClaw".
+   Write the bold name as the makers write it, and use the same name as the
+   title of the service README. Insert the row in alphabetical order of the
+   bold name, ignoring case. A space sorts before a letter, so "Open WebUI"
+   comes before "OpenClaw". Then update the number of services in the
+   `<summary>` line above the table.
 
 8. Rebuild the Arcane template registry from the repository root, after
    `git add`, and commit `arcane-registry.json`:
@@ -187,42 +209,62 @@ do not have to fix the rest of a stack that you touch.
 
 Preserve valid service-specific exceptions.
 
+## Remove a service
+
+ScaleTail removes a service when one of these applies:
+
+- Upstream archived the project.
+- Upstream has published no new image of the tag that the stack uses for 12
+  months. Nightly and development builds do not count.
+
+Only the image of the application counts, not the images of its database or
+cache. A tag that the stack pins while upstream publishes newer releases is not
+a reason to remove the service: update the pin instead.
+
+1. Delete the directory of the service.
+2. Delete its row in the root `README.md`, and update the number of services in
+   the `<summary>` line above the table.
+3. Add a row to [Removed stacks](documentation/removed-stacks.md), in
+   alphabetical order. Link to the last commit on `main` that has the stack,
+   and name similar stacks in ScaleTail.
+4. Search for the name with `git grep -i`, and remove it from the other files
+   that use it, such as `documentation/renamed-stacks.md`,
+   `.github/scripts/smoke-test-skip.txt`, and the READMEs of other services.
+5. Rebuild `arcane-registry.json`, as in step 8 of "Add a service".
+
+When upstream maintains the project again, the service can come back as a new
+service, as described in "Add a service".
+
 ## Verify your change
 
-Run Compose validation from each changed service directory. Stacks that
-require your own secrets stop with "required variable ... is missing a value".
-Give those variables a dummy value on the command line, as CI does, instead of
-editing `.env`:
+Run the checks that CI runs, from the repository root. Stage new files first,
+because the checks see only files that Git knows:
 
 ```sh
-env $(grep -ohE '\$\{[A-Za-z0-9_]+:\?' compose.yaml .env | sed -E 's/^\$\{//; s/:\?$/=dummy/' | sort -u) docker compose config --quiet
+bash .github/scripts/check.sh
 ```
 
-The command must exit with status 0 and add no "variable is not set"
-warnings. It does not prove that the application works.
+It checks the service list, the Compose files, the Tailscale containers, all
+Markdown files, and whitespace, and it rebuilds `arcane-registry.json`. Commit
+that file when it changed. In a fork, compare with the `main` branch of this
+repository: `BASE=upstream/main bash .github/scripts/check.sh`.
 
-The template leaves `SERVICE` and `IMAGE_URL` empty. To validate it, run
-`SERVICE=dummy IMAGE_URL=dummy docker compose config --quiet` from
-`templates/service-template/`.
-
-From the repository root, lint all Markdown with the rumdl version that
-`.github/workflows/linting.yml` pins in its `version:` input:
-
-```sh
-version=$(sed -nE 's/.*version: "([0-9.]+)".*/\1/p' .github/workflows/linting.yml)
-uvx "rumdl@$version" check --config .markdownlint.yml .
-```
-
-Without `uv`, download that version from the
+The script needs Docker Compose, `jq`, Python 3, and
+[uv](https://docs.astral.sh/uv/), which runs the Markdown linter `rumdl`.
+Without `uv`, the Markdown check fails. Then download the version that
+`.github/workflows/linting.yml` pins from the
 [rumdl releases](https://github.com/rvben/rumdl/releases) and run
 `rumdl check --config .markdownlint.yml .`.
 
-After you stage new files, check whitespace with `git diff --check origin/main`.
-Then run `python3 .github/scripts/build-arcane-registry.py`. When
-`arcane-registry.json` changed, commit it, because CI fails while it is out of
-date.
-In a fork, compare with the `main` branch of this repository instead, for
-example `upstream/main`.
+To check only the Compose files of one stack, run
+`bash .github/scripts/check-compose.sh services/my-service`. It gives each
+required variable a dummy value, so you do not edit `.env`. These checks do not
+prove that the application works.
+
+CI fails when `compose.yaml` turns on Tailscale Funnel, uses an image without a
+tag, or changes the image, `TS_USERSPACE`, `TS_AUTH_ONCE`,
+`TS_ENABLE_HEALTH_CHECK`, or `TS_BOOT_TIMEOUT` of the Tailscale container, and
+when a file contains an auth key.
 
 When possible, start the stack from a copy outside the repository, such as
 `cp -R services/my-service /tmp/my-service`, and put real values only in the

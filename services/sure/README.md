@@ -13,7 +13,7 @@ This stack runs Sure with a Tailscale sidecar, as described in [the standard set
 | Images        | `ghcr.io/we-promise/sure:stable`                           |
 |               | `postgres:16`                                              |
 |               | `redis:8`                                                  |
-|               | `prodrigestivill/postgres-backup-local` (optional backups) |
+|               | `prodrigestivill/postgres-backup-local:latest` (optional backups) |
 | Data          | `./app-storage` (uploaded files)                           |
 |               | `./postgres-data` (PostgreSQL database)                    |
 |               | `./redis-data` (Redis data)                                |
@@ -67,7 +67,7 @@ Sure can use an OpenID Connect provider for the login, such as Keycloak, Authent
 
 ### Passkeys
 
-If you use passkeys or security keys as a second factor, set `WEBAUTHN_RP_ID` and `WEBAUTHN_ALLOWED_ORIGINS` before anyone registers a passkey. See the [WebAuthn configuration guide](https://github.com/we-promise/sure/blob/main/docs/hosting/webauthn.md).
+If you use passkeys or security keys as a second factor, set `WEBAUTHN_RP_ID` in `.env` to the domain of Sure, `sure.<tailnet>.ts.net`, before anyone registers a passkey. Without it, Sure uses `localhost`, and browsers refuse the passkey. See the [WebAuthn configuration guide](https://github.com/we-promise/sure/blob/main/docs/hosting/webauthn.md).
 
 ## Troubleshooting
 

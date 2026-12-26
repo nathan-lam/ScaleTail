@@ -8,7 +8,6 @@ ScaleTail writes the name of each stack as its makers write it. The folder of th
 | Unchanged                               | `services/artisttrackarr`          | `artist-trackarr`    | `artisttrackarr`          |
 | `services/changedetection`              | `services/changedetection-io`      | `changedetection`    | `changedetection-io`      |
 | `services/cleanslate`                   | `services/clean-slate`             | `cleanslate`         | `clean-slate`             |
-| `services/filebrowser`                  | `services/file-browser`            | `filebrowser`        | `file-browser`            |
 | `services/grampsweb`                    | `services/gramps-web`              | `grampsweb`          | `gramps-web`              |
 | `services/hytale`                       | `services/hytale-server`           | `hytale`             | `hytale-server`           |
 | `services/invoiceninja`                 | `services/invoice-ninja`           | `invoiceninja`       | `invoice-ninja`           |
@@ -17,7 +16,6 @@ ScaleTail writes the name of each stack as its makers write it. The folder of th
 | `services/lube-logger`                  | `services/lubelogger`              | `lubelogger`         | Unchanged                 |
 | `services/minecraft`                    | `services/minecraft-server`        | `minecraft`          | `minecraft-server`        |
 | `services/miniqr`                       | `services/mini-qr`                 | `mini-qr`            | Unchanged                 |
-| `services/picard`                       | `services/musicbrainz-picard`      | `picard`             | `musicbrainz-picard`      |
 | `services/newwallpaperwhodis`           | `services/new-wallpaper-who-dis`   | `newwallpaperwhodis` | `new-wallpaper-who-dis`   |
 | `services/next-explorer`                | `services/nextexplorer`            | `file-explorer`      | `nextexplorer`            |
 | `services/nodered`                      | `services/node-red`                | `nodered`            | `node-red`                |
@@ -41,7 +39,7 @@ To keep your device, its address, and your data, keep the previous value of `SER
 
 ## You run the stack from a copy
 
-Nothing changes for a copy outside the clone, as described in [Run the stack from a copy](../README.md#run-the-stack-from-a-copy). Compare your copy with the files in the new folder, and keep the previous `SERVICE` in your `.env`.
+Nothing changes for a copy outside the clone, as described in [Run the stack from a copy](manage-stacks.md#run-the-stack-from-a-copy). Compare your copy with the files in the new folder, and keep the previous `SERVICE` in your `.env`.
 
 ## You run the stack in the clone
 
@@ -55,7 +53,7 @@ Replace `<previous>` and `<new>` with the folders from the table.
    cd ../..
    ```
 
-2. Update the clone as described in [Update a stack](../README.md#update-a-stack). Git moves the tracked files to the new folder and applies your changes to `.env` there. When `git stash pop` reports a conflict in `.env`, keep your values, including the previous `SERVICE`.
+2. Update the clone as described in [Update a stack](manage-stacks.md#update-a-stack). Git moves the tracked files to the new folder and applies your changes to `.env` there. When `git stash pop` reports a conflict in `.env`, keep your values, including the previous `SERVICE`.
 
 3. Move the files that Git does not track, such as `./ts/state`, `./config`, and the data folder, to the new folder. The containers created some of them as `root`, so use `sudo`:
 

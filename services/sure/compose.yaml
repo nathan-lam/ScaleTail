@@ -16,7 +16,7 @@ services:
 # Every variable used in this file must be defined there.
   # Tailscale Sidecar Configuration
   tailscale:
-    image: tailscale/tailscale:latest # Image to be used
+    image: tailscale/tailscale:stable # Image to be used
     container_name: tailscale-${SERVICE} # Name for local container management
     hostname: ${SERVICE} # Name used within your Tailscale environment
     environment:
@@ -28,6 +28,7 @@ services:
       - TS_LOCAL_ADDR_PORT=127.0.0.1:41234       # The <addr>:<port> for the healthz endpoint
       - TS_ACCEPT_DNS=true # MagicDNS resolves Tailnet names for web and worker, for example an OIDC provider on your Tailnet. See README.
       - TS_AUTH_ONCE=true
+      - TS_BOOT_TIMEOUT=24h # Wait up to 24h for Tailscale to connect at startup instead of exiting after 60s, which cuts the application off from its network
     configs:
       - source: ts-serve
         target: /config/serve.json
@@ -78,6 +79,8 @@ services:
       - OIDC_CLIENT_ID=${OIDC_CLIENT_ID} # Optional: OIDC client ID for authentication. Required if OIDC_ISSUER is set.
       - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET} # Optional: OIDC client secret for authentication. Required if OIDC_ISSUER is set.
       - OIDC_REDIRECT_URI=${OIDC_REDIRECT_URI} # Optional: OIDC redirect URI for authentication. Required if OIDC_ISSUER is set.
+      - WEBAUTHN_RP_ID=${WEBAUTHN_RP_ID} # Optional: domain that passkeys belong to. Passkeys do not work without it.
+      - WEBAUTHN_ALLOWED_ORIGINS=${WEBAUTHN_ALLOWED_ORIGINS} # Optional: full address of Sure. The default is https:// followed by WEBAUTHN_RP_ID.
       - TZ=${TZ}
       # BINDING: "::"  # Uncomment for IPv6 dual-stack inside the container
     depends_on:
@@ -148,7 +151,7 @@ services:
   backup:
     profiles:
       - backup
-    image: prodrigestivill/postgres-backup-local
+    image: prodrigestivill/postgres-backup-local:latest
     container_name: app-${SERVICE}-backup
     # Healthcheck: defined by the image (curl against the backup HTTP port), so this file does not override it.
     restart: always

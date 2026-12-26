@@ -16,7 +16,7 @@ services:
 # Every variable used in this file must be defined there.
   # Tailscale Sidecar Configuration
   tailscale:
-    image: tailscale/tailscale:latest # Image to be used
+    image: tailscale/tailscale:stable # Image to be used
     container_name: tailscale-${SERVICE} # Name for local container management
     hostname: ${SERVICE} # Name used within your Tailscale environment
     deploy:
@@ -34,6 +34,7 @@ services:
       - TS_LOCAL_ADDR_PORT=127.0.0.1:41234       # The <addr>:<port> for the healthz endpoint
       - TS_ACCEPT_DNS=true # Uncomment only if the service must resolve MagicDNS names - this replaces Docker DNS, so Compose service names no longer resolve
       - TS_AUTH_ONCE=true
+      - TS_BOOT_TIMEOUT=24h # Wait up to 24h for Tailscale to connect at startup instead of exiting after 60s, which cuts the application off from its network
     configs:
       - source: ts-serve
         target: /config/serve.json
@@ -75,7 +76,7 @@ services:
       - INTERNAL_HOST_ALLOWLIST=rsshub.taila69cdc.ts.net:443 rsshub.taila69cdc.ts.net:80
       # The two variables below are only read on the very first start (empty data volume).
       - FRESHRSS_INSTALL=--api-enabled --base-url https://${SERVICE}.${TAILNET_NAME} --db-type sqlite --default-user ${ADMIN_USERNAME} --language en
-      - FRESHRSS_USER=--api-password ${ADMIN_API_PASSWORD:?Set ADMIN_API_PASSWORD in .env} --email ${ADMIN_EMAIL} --language en --password ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env} --user ${ADMIN_USERNAME}
+      - FRESHRSS_USER=--api-password ${ADMIN_API_PASSWORD:?Set ADMIN_API_PASSWORD in .env} ${ADMIN_EMAIL:+--email ${ADMIN_EMAIL}} --language en --password ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env} --user ${ADMIN_USERNAME}
     volumes:
       - ./${SERVICE}-data/app/data:/var/www/FreshRSS/data # Configuration, SQLite database, feeds and articles
       - ./${SERVICE}-data/app/extensions:/var/www/FreshRSS/extensions # Optional third-party extensions

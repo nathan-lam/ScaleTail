@@ -49,5 +49,5 @@ The "Web URL" link on the wizard dashboard points to port `4443`. Use the Tailsc
 
 - [Kasm Workspaces documentation](https://docs.kasm.com/)
 - [Kasm Workspaces Community Edition](https://www.kasm.com/community-edition)
-- [kasm-workspaces-dind: the all-in-one image](https://github.com/kasmtech/kasm-workspaces-dind)
+- [Source code of the all-in-one image, kasm-workspaces-dind](https://github.com/kasmtech/kasm-workspaces-dind)
 - [kasmweb/workspaces on Docker Hub](https://hub.docker.com/r/kasmweb/workspaces)

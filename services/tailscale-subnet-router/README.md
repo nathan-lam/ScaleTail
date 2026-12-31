@@ -35,3 +35,4 @@ Set `SUBNET_ROUTES` in `.env` to the networks that the router should offer, as a
 
 - [Tailscale subnet routers](https://tailscale.com/docs/features/subnet-routers)
 - [Tailscale in Docker](https://tailscale.com/kb/1282/docker)
+- [Tailscale source code](https://github.com/tailscale/tailscale)

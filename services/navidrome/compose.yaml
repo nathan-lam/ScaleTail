@@ -40,7 +40,7 @@ services:
     cap_add:
       - net_admin # Tailscale requirement
     #ports:
-    #  - 0.0.0.0:${SERVICEPORT}:${SERVICEPORT} # Binding the service port to the local network - may be removed if only exposure to your Tailnet is required
+    #  - 0.0.0.0:${SERVICEPORT}:4533 # Binding the host port to the port of the service - may be removed if only exposure to your Tailnet is required
     # If any DNS issues arise, use your preferred DNS provider by uncommenting the config below
     #dns:
     #  - ${DNS_SERVER}
@@ -49,7 +49,7 @@ services:
       interval: 1m # How often to perform the check
       timeout: 10s # Time to wait for the check to succeed
       retries: 3 # Number of retries before marking as unhealthy
-      start_period: 10s # Time to wait before starting health checks
+      start_period: 60s # Time to wait before failed checks count. Until then, Docker checks every 5 seconds
     restart: always
 
   # Application
@@ -57,14 +57,17 @@ services:
     image: ${IMAGE_URL} # Image to be used
     network_mode: service:tailscale # Sidecar configuration to route the service through Tailscale
     container_name: app-${SERVICE} # Name for local container management
-    environment:
-      # Optional: put your config options customization here. Examples:
-      # ND_LOGLEVEL: debug
-      - PUID=1000
-      - PGID=1000
+    # Optional: settings of Navidrome, for example the log level:
+    #environment:
+    #  - ND_LOGLEVEL=debug
     volumes:
       - ./${SERVICE}-data/data:/data
-      - ${NAVIDROME_PATH}:/music:ro # Adjust to your liking
+      - type: bind # Folder on the Docker host with your music
+        source: ${NAVIDROME_PATH:?Set NAVIDROME_PATH in .env}
+        target: /music
+        read_only: true
+        bind:
+          create_host_path: false # Fail when the folder is missing, so Docker does not create an empty one
     depends_on:
       tailscale:
         condition: service_healthy

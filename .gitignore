@@ -8,7 +8,8 @@
 .LSOverride
 
 # Icon: the custom folder icon file that macOS creates
-Icon[]
+Icon[
+]
 
 # Thumbnails
 ._*
@@ -84,7 +85,7 @@ services/seafile/db/
 services/sure/backups/
 
 # Secrets
-**/.env
+**/.env.local
 _secrets/*
 */*cert.pem
 */*key.pem

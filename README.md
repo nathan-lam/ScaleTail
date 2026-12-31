@@ -364,6 +364,17 @@ docker compose up -d
 
 This gets the newest images. ScaleTail does not audit the images that the stacks run, so update regularly and follow the security advisories of your apps. To update the stack files as well, see [Get newer stack files](documentation/manage-stacks.md#get-newer-stack-files).
 
+#### Personal modifications to stack
+
+```sh
+docker compose pull
+docker compose --env-file .env --env-file .env.local up -d
+```
+
+When utilizing this fork, tell docker to use .env.local for environmental variables
+
+This is needed when some personal changes are done to the ScaleTail while continuing to sync future commits.
+
 ### Change a stack
 
 Put your changes in a [`compose.override.yaml`](documentation/manage-stacks.md#keep-your-changes-in-an-override-file) next to `compose.yaml`, or run the stack from [a copy outside the clone](documentation/manage-stacks.md#run-the-stack-from-a-copy). With a copy, `git pull` also leaves your `.env` alone.
